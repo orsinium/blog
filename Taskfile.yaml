@@ -10,9 +10,11 @@ tasks:
   install:hugo:
     status:
       - test -f bin/hugo
+    vars:
+      ARCH: '{{if eq OS "darwin"}}universal{{else}}{{ARCH}}{{end}}'
     cmds:
       - mkdir -p bin
-      - wget {{.HUGO_RELEASES}}v{{.HUGO_VERSION}}/hugo_extended_{{.HUGO_VERSION}}_{{OS}}-{{ARCH}}.tar.gz
+      - wget {{.HUGO_RELEASES}}v{{.HUGO_VERSION}}/hugo_extended_{{.HUGO_VERSION}}_{{OS}}-{{.ARCH}}.tar.gz
       - defer: rm hugo_*.tar.gz
       - tar -xvf hugo_*.tar.gz -C bin
       - ./bin/hugo version
@@ -21,7 +23,8 @@ tasks:
     status:
       - test -d themes/PaperMod
     cmds:
-      - git clone https://github.com/adityatelange/hugo-PaperMod themes/PaperMod --depth=1
+      - git clone https://github.com/adityatelange/hugo-PaperMod themes/PaperMod
+      - cd themes/PaperMod && git checkout 804a8682f3f060e17a1a6f101704af2990834712
 
   install:
     desc: "Install all dependencies"
