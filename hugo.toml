@@ -1,13 +1,15 @@
 baseURL = "https://blog.orsinium.dev/"
 languageCode = "en-us"
 title = "Gram Publishing v2"
-paginate = 40
 theme = "PaperMod"
 
 enableRobotsTXT = true
 buildDrafts = false
 buildFuture = false
 buildExpired = false
+
+[pagination]
+pagerSize = 100
 
 [minify]
 disableXML = true

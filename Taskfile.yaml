@@ -3,7 +3,8 @@
 version: "3"
 
 vars:
-  HUGO_VERSION: "0.115.0"
+  # The last slop-free version.
+  HUGO_VERSION: "0.153.5"
   HUGO_RELEASES: https://github.com/gohugoio/hugo/releases/download/
 
 tasks:
@@ -24,7 +25,8 @@ tasks:
       - test -d themes/PaperMod
     cmds:
       - git clone https://github.com/adityatelange/hugo-PaperMod themes/PaperMod
-      - cd themes/PaperMod && git checkout 804a8682f3f060e17a1a6f101704af2990834712
+      # The last slop-free version.
+      - cd themes/PaperMod && git checkout 5a4651783fa9159123d947bd3511b355146d4797
 
   install:
     desc: "Install all dependencies"
